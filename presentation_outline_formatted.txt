@@ -1,0 +1,50 @@
+Slide 1 – Cover Page
+	WakiliWangu Legal Workspace
+	A Digital Legal Operations and Case Management Platform
+	Presented by: PRAYGOD AHADI MYOMBO
+	Registration Number: (Your Registration Number)
+	Programme: Bachelor of Computer Science (BCS III)
+	Supervisor: (Supervisor's Name)
+
+Slide 2 – Introduction / Project Description
+	Project Background
+		Manual methods cause: lost documents, slow communication, poor tracking, manual billing.
+	Proposed Solution
+		Secure web-based platform for lawyers, admins, and clients.
+	Project Objectives
+		Digitize legal case management and secure document storage.
+		Improve lawyer-client communication and automate document approval.
+		Simplify billing and invoice management.
+
+Slide 3 – Methodology
+	Agile Software Development Methodology
+		Supports continuous development and regular testing.
+	1. Requirement Analysis
+		Collected user requirements and identified law firm challenges.
+	2. System Design
+		Designed Database, UI, System Architecture, and User Workflows.
+	3. System Development
+		Developed modules: Auth, Case Management, Document Vault, Billing.
+	4. Testing
+		Performed Functional, UI, Security, and Workflow testing.
+
+Slide 4 – Significance of the Project
+	Benefits to Law Firms and Lawyers
+		Faster case management and secure document storage.
+		Manage all cases in one dashboard with automated billing.
+	Benefits to Clients
+		Online document upload and real-time case progress tracking.
+		Access legal services remotely from anywhere.
+	Innovation: Digital Official Stamping
+		Unique serial numbers and professional verification.
+		Reduces risk of forgery and improves authenticity.
+
+Slide 5 – System Demonstration
+	1. Home Page & Lawyer Dashboard
+		Introduces services and manages daily legal operations.
+	2. Case Management & Document Vault
+		Create cases, update timelines, and secure document storage.
+	3. Digital Official Stamping
+		Apply official digital stamps and generate serial numbers.
+	4. Client Portal
+		Track case progress and download stamped documents remotely.

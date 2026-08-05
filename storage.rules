@@ -1,0 +1,46 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // --- HELPER FUNCTIONS ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return find(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+    function isLawyer() {
+      return isAuthenticated() && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'LAWYER';
+    }
+
+    // --- RULES ---
+
+    match /documents/{clientId}/{allPaths=**} {
+      // Access Control: Admins, Lawyers, and the specific Owner
+      allow read: if isAuthenticated() && (isAdmin() || isLawyer() || clientId == request.auth.uid);
+
+      // Write Control:
+      // 1. Staff can write anywhere.
+      // 2. Clients can write to their own folder.
+      // 3. Authenticated users can only CREATE (not delete/overwrite) in 'unassigned'
+      allow write: if isAuthenticated() && (
+        isAdmin() ||
+        isLawyer() ||
+        clientId == request.auth.uid ||
+        (clientId == 'unassigned' && request.method == 'create')
+      );
+    }
+
+    match /verification/{userId}/{allPaths=**} {
+      // Verification docs are readable by staff, and writable only by the owner during onboarding
+      allow read: if isAuthenticated() && (isAdmin() || isLawyer() || request.auth.uid == userId);
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}

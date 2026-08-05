@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WakiliWangu - Project Report</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #f4f7f6;
+        }
+        h1, h2, h3, h4 {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #2c3e50;
+        }
+        .container {
+            background-color: #fff;
+            padding: 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .page-break {
+            page-break-after: always;
+            break-after: page;
+            border-top: 2px solid #eee;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+        .cover-page {
+            text-align: center;
+            height: 840px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid #2c3e50;
+            padding: 20px;
+            margin-bottom: 0;
+            box-sizing: border-box;
+        }
+        .cover-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        .cover-details {
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+        .preliminary-title {
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+        header {
+            text-align: center;
+            border-bottom: 3px solid #27ae60;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+        h2 {
+            color: #27ae60;
+            margin-top: 35px;
+            border-left: 5px solid #27ae60;
+            padding-left: 15px;
+            font-size: 1.5em;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+            font-size: 1.3em;
+        }
+        h4 {
+            color: #34495e;
+            margin-top: 20px;
+            font-size: 1.1em;
+            text-decoration: underline;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #27ae60;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .appendix-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            margin: 20px 0;
+            display: block;
+        }
+        .figure-caption {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .chapter-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .chapter-header h1 {
+            color: white;
+            margin: 0;
+        }
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc-list li {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #ccc;
+            padding: 5px 0;
+        }
+        @media print {
+            body { background-color: white; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; }
+        }
+        .page-footer {
+            text-align: right;
+            font-size: 11pt;
+            color: #444;
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- COVER PAGE -->
+        <div class="cover-page">
+            <div style="text-align: center; padding-top: 5px;">
+                <img src="public/IAA/IAA logo .jpg" alt="IAA Logo" style="width: 320px; height: auto; margin-bottom: 5px; display: block; margin-left: auto; margin-right: auto;">
+                <h3 style="margin: 2px 0; font-size: 1.6em; font-weight: bold;">INSTITUTE OF ACCOUNTANCY ARUSHA</h3>
+                <h4 style="margin: 2px 0; font-size: 1.2em; color: #2c3e50; text-decoration: underline;">DEPARTMENT OF INFORMATICS AND MATHEMATICS</h4>
+            </div>
+
+            <div class="cover-title">
+                WAKILIWANGU LEGAL WORKSPACE: <br>
+                A WEB-BASED LEGAL OPERATIONS AND CASE MANAGEMENT SYSTEM
+            </div>
+
+            <div class="cover-details">
+                By<br>
+                <strong style="font-size: 1.2em;">MYOMBO, Praygod Ahadi</strong><br>
+                Registration Number: <strong>BCS-01-0171-2022</strong>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <p style="text-align: center; padding: 0 30px; margin-bottom: 8px; font-size: 0.95em;">A Final Year Project Report Submitted in Partial Fulfillment of the Requirements for the Degree of Bachelor of Science in Computer Science</p>
+                <p style="margin-bottom: 2px;"><strong>Academic Year: 2026/27</strong></p>
+                <p style="margin-bottom: 2px;"><strong>Project Duration: April – July</strong></p>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- DECLARATION -->
+        <div class="preliminary-title">Declaration</div>
+        <p>I, <strong>Praygod Ahadi Myombo</strong>, declare that this project report is my own original work and that it has not been presented and will not be presented to any other university or institution for a similar or any other degree award.</p>
+        <br><br>
+        <p>Signature: __________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: ________________</p>
+        <div class="page-footer">ii | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- CERTIFICATION -->
+        <div class="preliminary-title">Certification</div>
+        <p>The undersigned certifies that he has read and hereby recommends for acceptance by the Institute of Accountancy Arusha a project report titled: <strong>"WakiliWangu Legal Workspace: A Web-Based Legal Operations and Case Management System"</strong> in partial fulfillment of the requirements for the degree of Bachelor of Science in Computer Science.</p>
+        <br><br>
+        <p>____________________________________</p>
+        <p><strong>Hashimu Maghiya</strong></p>
+        <p>(Project Supervisor)</p>
+        <p>Date: ________________</p>
+        <div class="page-footer">iii | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- DEDICATION -->
+        <div class="preliminary-title">Dedication</div>
+        <p style="text-align: center; margin-top: 100px; font-style: italic;">
+            This work is dedicated to my parents and mentors, who supported me throughout my academic journey and encouraged me to pursue excellence in technology and law.
+        </p>
+        <div class="page-footer">iv | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- ACKNOWLEDGEMENT -->
+        <div class="preliminary-title">Acknowledgement</div>
+        <p>I would like to express my sincere gratitude to my supervisor, <strong>Hashimu Maghiya</strong>, for his guidance, encouragement, and technical support throughout the development of this project.</p>
+        <p>My appreciation also goes to the Department of Informatics and Mathematics at the Institute of Accountancy Arusha for providing the necessary resources and environment for academic growth.</p>
+        <p>Finally, I thank my family and fellow students for their constant encouragement and feedback, which significantly contributed to the successful completion of this project.</p>
+        <div class="page-footer">v | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- ABSTRACT -->
+        <div class="preliminary-title">Abstract</div>
+        <p>WakiliWangu Legal Workspace is a web-based legal practice management system designed to address the inefficiencies of manual case management in law firms. The legal profession in Tanzania often struggles with fragmented document storage, delayed communication, and manual billing processes. This project developed a centralised digital environment where lawyers, administrators, and clients can manage legal matters, documents, and invoices securely. Built using React.js and Firebase (Firestore, Auth, and Storage), the system implements role-based access control and a unique Digital Official Stamping module that authenticates legal documents with unique serial numbers. The system was tested for functionality, security, and usability, demonstrating a significant reduction in administrative overhead and improved transparency for clients. Future enhancements include AI-driven legal analysis and integration with mobile money platforms for automated billing.</p>
+        <div class="page-footer">vi | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- EXECUTIVE SUMMARY -->
+        <div class="preliminary-title">Executive Summary</div>
+        <p>WakiliWangu Legal Workspace is a comprehensive legal practice management system designed to streamline the operations of law firms. The legal profession in Tanzania often faces challenges with manual document management, fragmented communication, and inefficient billing processes. This project provides a centralised digital environment where lawyers, administrators, and clients can securely manage legal matters, documents, and invoicing. Developed using React.js and Firebase (Firestore, Auth, and Storage), the system features role-based access control and a unique Digital Official Stamping (DOS) module for document authentication. The platform has been tested for security, usability, and performance, significantly reducing administrative overhead and improving transparency for clients. Future roadmap includes AI-driven legal analytics and automated mobile money payment integrations.</p>
+        <div class="page-footer">vii | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="preliminary-title">Table of Contents</div>
+        <ul class="toc-list">
+            <li><span>Declaration</span> <span>ii</span></li>
+            <li><span>Certification</span> <span>iii</span></li>
+            <li><span>Dedication</span> <span>iv</span></li>
+            <li><span>Acknowledgement</span> <span>v</span></li>
+            <li><span>Abstract</span> <span>vi</span></li>
+            <li><span>Executive Summary</span> <span>vii</span></li>
+            <li><span>Table of Contents</span> <span>viii</span></li>
+            <li><span>List of Figures</span> <span>ix</span></li>
+            <li><span>List of Tables</span> <span>x</span></li>
+            <li><span>List of Abbreviations</span> <span>xi</span></li>
+            <li><span>CHAPTER ONE: INTRODUCTION</span> <span>1</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.1 Background Information</span> <span>1</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.2 Problem Statement</span> <span>2</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.3 Project Description</span> <span>3</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.4 General Objective</span> <span>3</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.5 Specific Objectives</span> <span>4</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.6 Scope of the Project</span> <span>4</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.7 Significance of the Project</span> <span>5</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;1.8 Limitations of the Project</span> <span>6</span></li>
+            <li><span>CHAPTER TWO: SYSTEM DEVELOPMENT</span> <span>7</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.1 Development Methodology</span> <span>7</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.2 Requirements Specification</span> <span>8</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.3 Requirements Analysis</span> <span>9</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.4 System Design</span> <span>10</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.5 Database Design</span> <span>11</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.6 Data Flow Diagrams (DFD)</span> <span>12</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.7 Entity Relationship Diagram (ERD)</span> <span>12</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.8 System Architecture</span> <span>13</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.9 System Implementation</span> <span>13</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.10 Main System Modules</span> <span>14</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.11 System Testing and Quality Assurance</span> <span>15</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;2.12 Detailed Test Cases</span> <span>16</span></li>
+            <li><span>CHAPTER THREE: CONCLUSION AND RECOMMENDATIONS</span> <span>17</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.1 Conclusion</span> <span>17</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.2 Achievement of Project Objectives</span> <span>18</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.3 Strengths of the Project</span> <span>18</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.4 Weaknesses of the Project</span> <span>19</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.5 Benefits of the Project</span> <span>19</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.6 Recommendations</span> <span>20</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.7 Future Work</span> <span>21</span></li>
+            <li><span>&nbsp;&nbsp;&nbsp;&nbsp;3.8 Final Conclusion</span> <span>21</span></li>
+            <li><span>REFERENCES</span> <span>21</span></li>
+            <li><span>APPENDICES</span> <span>22</span></li>
+        </ul>
+        <div class="page-footer">viii | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- LIST OF FIGURES -->
+        <div class="preliminary-title">List of Figures</div>
+        <ul class="toc-list">
+            <li><span>Figure 1: System Architecture Diagram</span> <span>11</span></li>
+            <li><span>Figure 2: Landing Page Interface</span> <span>19</span></li>
+            <li><span>Figure 3: Secure Login Portal</span> <span>20</span></li>
+            <li><span>Figure 4: Lawyer Dashboard</span> <span>20</span></li>
+            <li><span>Figure 5: Matter Workspace View</span> <span>21</span></li>
+            <li><span>Figure 6: Professional Firm Branding</span> <span>21</span></li>
+        </ul>
+        <div class="page-footer">ix | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- LIST OF TABLES -->
+        <div class="preliminary-title">List of Tables</div>
+        <ul class="toc-list">
+            <li><span>Table 1: Firestore Database Collections</span> <span>10</span></li>
+            <li><span>Table 2: Implementation Technologies</span> <span>11</span></li>
+            <li><span>Table 3: Achievement of Project Objectives</span> <span>15</span></li>
+            <li><span>Table 4: List of Abbreviations and Acronyms</span> <span>xi</span></li>
+        </ul>
+        <div class="page-footer">x | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <!-- LIST OF ABBREVIATIONS -->
+        <div class="preliminary-title">List of Abbreviations</div>
+        <table style="border: none;">
+            <tr style="background: none;"><td style="border: none; font-weight: bold; width: 100px;">AI</td><td style="border: none;">Artificial Intelligence</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">API</td><td style="border: none;">Application Programming Interface</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">CSS</td><td style="border: none;">Cascading Style Sheets</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">HTML</td><td style="border: none;">HyperText Markup Language</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">ICT</td><td style="border: none;">Information and Communication Technology</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">JS</td><td style="border: none;">JavaScript</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">NoSQL</td><td style="border: none;">Not Only SQL</td></tr>
+            <tr style="background: none;"><td style="border: none; font-weight: bold;">UI</td><td style="border: none;">User Interface</td></tr>
+        </table>
+        <div class="page-footer">xi | P a g e</div>
+
+        <div class="page-break"></div>
+
+        <header>
+            <h1>WakiliWangu Legal Workspace</h1>
+            <p>System Development Report</p>
+        </header>
+
+        <div class="chapter-header">
+            <h1>CHAPTER ONE: INTRODUCTION</h1>
+        </div>
+
+        <h2>1.1 Background Information</h2>
+        <p>The legal profession is rapidly adopting digital technologies to improve efficiency, enhance client services, and strengthen document security. Traditionally, many law firms have relied on paper files, spreadsheets, emails, and manual filing systems to manage legal matters. Although these methods have been used for many years, they present several challenges, including misplaced documents, delayed communication, inefficient case tracking, manual billing processes, and limited access to information. These challenges reduce productivity and may negatively affect the quality of legal services offered to clients.</p>
+
+        <p>In the context of the Tanzanian legal system, the transition from manual record-keeping to digital workspaces is not just a trend but a necessity. The High Court of Tanzania and other judicial bodies have started implementing the Electronic Case Management System (e-CMS), which necessitates that private law firms also upgrade their internal systems to remain compatible and efficient. The "WakiliWangu" project is born out of this technological shift, aiming to bridge the gap between traditional practice and modern digital requirements.</p>
+
+        <p>With the advancement of Information and Communication Technology (ICT), Legal Practice Management Systems have become an effective solution for improving legal operations. These systems provide centralised platforms for managing clients, legal matters, documents, billing, appointments, and communication. They also improve collaboration between lawyers and clients while ensuring that sensitive legal information is stored securely.</p>
+
+        <p>In Tanzania, many small and medium-sized law firms still depend heavily on manual processes due to the high cost or limited availability of modern legal management software. This creates a need for an affordable, secure, and user-friendly digital platform that can simplify legal operations while maintaining confidentiality and professionalism. This project specifically targets these firms, providing a scalable solution that can grow with their practice.</p>
+
+        <div class="page-footer">1 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.2 Literature Review</h2>
+        <p>This section explores existing research and similar systems in the field of Legal Practice Management (LPM). Various studies have shown that the implementation of LPM systems significantly improves the speed of case resolution and reduces the risk of human error in document management.</p>
+
+        <h4>1.2.1 Evolution of Legal Technology</h4>
+        <p>Legal technology, or "LegalTech," has evolved from simple word processing tools in the 1970s to sophisticated AI-driven analysis tools today. According to Susskind (2017), the legal profession is undergoing a "radical change" where traditional methods are being replaced by "more efficient, online, and automated ways of working." WakiliWangu aligns with this evolution by focusing on the "Third Wave" of LegalTech: integrated digital workspaces.</p>
+
+        <h4>1.2.2 Comparative Analysis of Existing Systems</h4>
+        <p>Existing systems like Clio and MyCase provide comprehensive tools for law firms. However, these systems are often priced in US Dollars, making them expensive for local firms in Tanzania. Furthermore, they lack specific features tailored to local needs, such as integration with local payment systems like M-Pesa (planned for future versions of WakiliWangu) and a focus on the specific document stamping requirements of the Tanzanian Bar.</p>
+
+        <h4>1.2.3 Security and Privacy in Legal Systems</h4>
+        <p>Security is a paramount concern in any legal system. Research by ISO (27001) suggests that cloud-based legal systems must implement rigorous encryption and role-based access control (RBAC). WakiliWangu adopts these standards by using Firebase's secure infrastructure, ensuring that client-lawyer privilege is protected at the digital level.</p>
+
+        <div class="page-footer">2 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.3 Feasibility Study</h2>
+        <p>A feasibility study was conducted to determine the viability of the WakiliWangu project from technical, economic, and operational perspectives.</p>
+
+        <h4>1.3.1 Technical Feasibility</h4>
+        <p>The project uses the React.js framework and Firebase backend. These technologies are well-documented, widely supported, and capable of handling the system's requirements. The developer has the necessary skills to implement the core features, and the serverless nature of Firebase reduces the complexity of server management.</p>
+
+        <h4>1.3.2 Economic Feasibility</h4>
+        <p>The development cost is minimal as it primarily involves time and the use of open-source tools. For law firms, the cost of adopting WakiliWangu will be significantly lower than international alternatives. The reduction in physical storage costs and improved lawyer productivity provide a clear return on investment (ROI).</p>
+
+        <h4>1.3.3 Operational Feasibility</h4>
+        <p>Law firms interviewed during the requirement gathering phase expressed a high willingness to adopt a digital workspace if it is easy to use. The system's interface is designed with a focus on usability, ensuring that even non-technical staff can navigate the platform with minimal training.</p>
+
+        <h2>1.4 Problem Statement</h2>
+        <p>Many law firms continue to manage legal operations using manual or semi-digital methods such as paper documents, spreadsheets, and email communication. These methods create several operational challenges that affect efficiency, productivity, and service quality.</p>
+
+        <p>Some of the major challenges include:</p>
+        <ul>
+            <li>Loss or misplacement of legal documents.</li>
+            <li>Slow communication between lawyers and clients.</li>
+            <li>Difficulty in tracking the progress of legal matters.</li>
+            <li>Manual preparation of invoices and payment records.</li>
+            <li>Limited security and control over confidential legal information.</li>
+            <li>Time-consuming document verification and approval processes.</li>
+        </ul>
+
+        <p>These challenges increase administrative workload, reduce operational efficiency, and may delay the delivery of legal services. Therefore, there is a need for a secure digital platform capable of managing legal operations from a single workspace.</p>
+
+        <div class="page-footer">2 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.3 Project Description</h2>
+        <p>WakiliWangu Legal Workspace is a web-based Legal Operations and Case Management Platform designed to digitalise the daily operations of law firms. The system provides separate portals for Administrators, Lawyers, and Clients, allowing each user to perform tasks according to their assigned role.</p>
+
+        <p>The platform enables lawyers to register and manage clients, create legal matters, monitor case progress, securely store legal documents, generate invoices, and verify uploaded documents. Clients can securely access the platform to update their profiles, submit required documents, monitor the status of their legal matters, receive invoices, and download approved legal documents.</p>
+
+        <p>One of the unique features of the system is the Digital Official Stamping Module, which allows approved legal documents to receive an official digital stamp containing a unique serial number before being downloaded by the client. This feature improves document authenticity, professionalism, and security.</p>
+
+        <p>The system was developed using modern web technologies including React.js for the frontend, Firebase Authentication for user authentication, Cloud Firestore for data storage, and Firebase Storage for secure document storage.</p>
+
+        <h2>1.4 General Objective</h2>
+        <p>To develop a secure web-based Legal Operations and Case Management System that improves legal service delivery through digital management of clients, legal matters, documents, billing, and communication.</p>
+
+        <div class="page-footer">3 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.5 Specific Objectives</h2>
+        <p>The project aims to:</p>
+        <ul>
+            <li>Develop a secure user authentication system for administrators, lawyers, and clients.</li>
+            <li>Develop a digital case management module for creating and managing legal matters.</li>
+            <li>Develop a secure document management system for uploading, reviewing, approving, and storing legal documents.</li>
+            <li>Develop a client portal that enables clients to monitor their legal matters and communicate with lawyers.</li>
+            <li>Develop a billing and invoice management module for tracking legal service payments.</li>
+            <li>Implement a Digital Official Stamping feature to authenticate approved legal documents.</li>
+            <li>Improve communication and workflow between lawyers and clients through a centralized digital platform.</li>
+        </ul>
+
+        <h2>1.6 Scope of the Project</h2>
+        <p>This project focuses on developing a web-based legal management platform for use by law firms. The system covers the following functional areas:</p>
+        <ul>
+            <li>User registration and authentication.</li>
+            <li>Role-based access control (Administrator, Lawyer, and Client).</li>
+            <li>Client profile management.</li>
+            <li>Legal matter (case) management.</li>
+            <li>Document upload and storage.</li>
+            <li>Document verification and approval.</li>
+            <li>Digital Official Stamping.</li>
+            <li>Billing and invoice management.</li>
+            <li>Conflict checking.</li>
+            <li>Internal notes management.</li>
+            <li>Dashboard reporting.</li>
+            <li>Client portal for tracking legal matters and downloading approved documents.</li>
+        </ul>
+
+        <div class="page-footer">4 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.7 Significance of the Project</h2>
+        <p>The implementation of WakiliWangu Legal Workspace provides benefits to different stakeholders.</p>
+
+        <h4>i. Law Firms</h4>
+        <ul>
+            <li>Improves operational efficiency.</li>
+            <li>Reduces paperwork.</li>
+            <li>Centralises legal information.</li>
+            <li>Enhances document security.</li>
+            <li>Improves financial management.</li>
+        </ul>
+
+        <h4>ii. Lawyers</h4>
+        <ul>
+            <li>Simplifies case management.</li>
+            <li>Improves document organization.</li>
+            <li>Enables faster document approval.</li>
+            <li>Enhances communication with clients.</li>
+            <li>Supports better workflow management.</li>
+        </ul>
+
+        <h4>iii. Clients</h4>
+        <ul>
+            <li>Provides online access to legal services.</li>
+            <li>Enables secure document submission.</li>
+            <li>Allows tracking of legal matter progress.</li>
+            <li>Provides digital invoices.</li>
+            <li>Allows downloading of officially approved documents.</li>
+        </ul>
+
+        <div class="page-footer">5 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>1.8 Limitations of the Project</h2>
+        <ul>
+            <li>It requires a stable internet connection.</li>
+            <li>It currently supports one law firm environment.</li>
+            <li>It does not integrate with national court management systems.</li>
+            <li>Online payment gateways such as M-Pesa or bank APIs are not yet integrated.</li>
+            <li>Legal document analysis is not included in the current version.</li>
+        </ul>
+
+        <div class="page-footer">6 | P a g e</div>
+        <div class="page-break"></div>
+
+        <div class="chapter-header">
+            <h1>CHAPTER TWO: SYSTEM DEVELOPMENT</h1>
+        </div>
+
+        <h2>2.1 Development Methodology</h2>
+        <p>The project adopted the Agile Software Development Methodology because it supports incremental development, continuous testing, and frequent improvements based on user feedback.</p>
+        <p>The Agile methodology was selected because it:</p>
+        <ul>
+            <li>Allows continuous improvement during development.</li>
+            <li>Makes it easier to identify and correct errors.</li>
+            <li>Supports regular testing after each module.</li>
+            <li>Improves communication between developer and users.</li>
+            <li>Produces a reliable and maintainable software system.</li>
+        </ul>
+
+        <h3>Phases of Development</h3>
+        <h4>Phase 1: Requirement Gathering</h4>
+        <p><strong>Activities:</strong> Interviewed potential users, identified challenges experienced by law firms, collected functional and non-functional requirements, and reviewed existing legal management systems.</p>
+        <p><strong>Output:</strong> A complete list of user and system requirements.</p>
+
+        <div class="page-footer">7 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>Phase 2: System Design</h4>
+        <p><strong>Activities:</strong> Designed the database (Firestore), system architecture, user interfaces, workflows, and planned system navigation.</p>
+        <p><strong>Output:</strong> System blueprints ready for implementation.</p>
+
+        <h4>Phase 3: System Development</h4>
+        <p>The system modules were developed individually and later integrated. Modules include Authentication, Dashboards, Matter Management, Document Vault, Billing, and Digital Stamping.</p>
+
+        <h4>Phase 4: Testing</h4>
+        <p>Each completed module was tested before deployment, including Functional, Interface, Security, Database, and Workflow testing.</p>
+
+        <h2>2.2 Requirements Specification</h2>
+        <h3>2.2.1 Functional Requirements</h3>
+        <p>The system shall:</p>
+        <ul>
+            <li>Register and authenticate users with role management.</li>
+            <li>Create legal matters and update case status.</li>
+            <li>Upload, review, approve, or reject legal documents.</li>
+            <li>Apply Digital Official Stamps with unique serial numbers.</li>
+            <li>Generate invoices and record payments.</li>
+            <li>Store legal notes and perform conflict checking.</li>
+            <li>Allow clients to monitor case progress and download approved documents.</li>
+            <li>Generate system reports.</li>
+        </ul>
+
+        <div class="page-footer">8 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h3>2.2.2 Non-Functional Requirements</h3>
+        <ul>
+            <li><strong>Security:</strong> Secure authentication, encrypted document storage, and role-based access control.</li>
+            <li><strong>Performance:</strong> Fast page loading, quick database response, and efficient retrieval.</li>
+            <li><strong>Reliability:</strong> Accurate data storage and minimal downtime.</li>
+            <li><strong>Usability:</strong> Easy navigation, user-friendly interface, and responsive design.</li>
+            <li><strong>Scalability:</strong> Support for multiple law firms and additional legal services.</li>
+        </ul>
+
+        <h2>2.3 Requirements Analysis</h2>
+        <p>Requirements analysis involves defining the expectations of the users for the new system. This process was critical to ensure that WakiliWangu solves the actual problems faced by legal practitioners.</p>
+
+        <h4>2.3.1 User Roles and Responsibilities</h4>
+        <p><strong>Administrator:</strong> The administrator has the highest level of access. They are responsible for managing the organisational structure, adding or removing lawyers, monitoring system health, and generating high-level financial reports. They ensure that the platform is operating within the legal firm's policies.</p>
+
+        <p><strong>Lawyer:</strong> Lawyers are the primary users of the system. Their responsibilities include:</p>
+        <ul>
+            <li>Onboarding new clients into the digital workspace.</li>
+            <li>Opening new legal matters and assigning appropriate categories (e.g., Civil, Criminal, Corporate).</li>
+            <li>Documenting case notes and tracking billable hours.</li>
+            <li>Managing the Document Vault for each matter, including the approval workflow.</li>
+            <li>Executing the Digital Stamping process for finalized legal documents.</li>
+        </ul>
+
+        <p><strong>Client:</strong> Clients use the portal to interact with their legal representatives. Their responsibilities include:</p>
+        <ul>
+            <li>Providing necessary personal and legal information during registration.</li>
+            <li>Uploading evidence or supporting documents requested by the lawyer.</li>
+            <li>Reviewing the status of their matters in real-time.</li>
+            <li>Downloading authenticated documents once they have been stamped.</li>
+        </ul>
+
+        <div class="page-footer">9 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>2.3.2 Use Case Analysis</h4>
+        <p>A use case analysis was performed to identify the interactions between the users and the system. Key use cases include:</p>
+        <ul>
+            <li><strong>UC-01: User Authentication:</strong> Allows all users to securely log in based on their roles.</li>
+            <li><strong>UC-02: Matter Management:</strong> Enables lawyers to create, update, and close legal matters.</li>
+            <li><strong>UC-03: Document Verification:</strong> A multi-step process where a lawyer reviews a client-uploaded document and either approves it for stamping or rejects it with feedback.</li>
+            <li><strong>UC-04: Digital Stamping:</strong> The system generates a unique cryptographic serial number and overlays it on the document.</li>
+            <li><strong>UC-05: Real-time Notifications:</strong> Users receive alerts when a document status changes or a new matter is assigned.</li>
+        </ul>
+
+        <h2>2.4 System Design</h2>
+        <p>The system was designed using a <strong>three-tier architecture</strong> to ensure separation of concerns and maintainability.</p>
+
+        <h4>2.4.1 Architectural Design</h4>
+        <p><strong>Presentation Layer (Frontend):</strong> Built with React.js and Tailwind CSS. It focuses on providing a responsive and intuitive user interface. The frontend communicates with the backend via the Firebase SDK.</p>
+
+        <p><strong>Application Layer (Business Logic):</strong> This layer resides partly in the React components (client-side logic) and partly in Firebase Cloud Functions (server-side logic). It handles role verification, document stamping logic, and notification triggers.</p>
+
+        <p><strong>Data Layer (Database & Storage):</strong> Utilizes Cloud Firestore for structured data (user profiles, matters, invoices) and Firebase Storage for unstructured data (PDFs, images).</p>
+
+        <div class="page-footer">10 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>2.4.2 Interface Design Principles</h4>
+        <p>The user interface design followed several key principles:</p>
+        <ul>
+            <li><strong>Consistency:</strong> Using a unified colour palette (Professional Green and Navy Blue) across all dashboards.</li>
+            <li><strong>Simplicity:</strong> Minimizing the number of clicks required to reach essential features like "Create Matter" or "Approve Document."</li>
+            <li><strong>Accessibility:</strong> Ensuring high contrast and readable fonts for users who may be working in varied environments.</li>
+            <li><strong>Responsiveness:</strong> Using Tailwind CSS to ensure the dashboard remains functional on tablets and laptops.</li>
+        </ul>
+
+        <h2>2.5 Database Design</h2>
+        <p>The database was designed using Cloud Firestore, a NoSQL document database. This choice allowed for flexible schema evolution as the project progressed.</p>
+
+        <p><strong>Table 1: Detailed Firestore Schema</strong></p>
+        <table>
+            <tr><th>Collection</th><th>Key Fields</th><th>Description</th></tr>
+            <tr><td>users</td><td>uid, email, role, fullName, status</td><td>Stores core user credentials and roles.</td></tr>
+            <tr><td>matters</td><td>id, title, clientId, lawyerId, status, description, createdAt</td><td>Links clients to lawyers and tracks case details.</td></tr>
+            <tr><td>documents</td><td>id, matterId, name, url, status, serialNumber, uploadedBy</td><td>Tracks the lifecycle of legal files.</td></tr>
+            <tr><td>invoices</td><td>id, matterId, amount, status, dueDate, items[]</td><td>Manages billing and financial records.</td></tr>
+            <tr><td>activity_logs</td><td>id, userId, action, timestamp, details</td><td>Provides an audit trail for security compliance.</td></tr>
+        </table>
+
+        <div class="page-footer">11 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>2.6 Data Flow Diagrams (DFD)</h2>
+        <p>The Data Flow Diagram (DFD) provides a graphical representation of how data moves through the WakiliWangu system. It highlights the inputs, processes, and outputs at various levels of abstraction.</p>
+
+        <h4>2.6.1 Context Diagram (Level 0)</h4>
+        <p>The Context Diagram represents the entire system as a single process. It shows the external entities (Admin, Lawyer, Client) and the data flows between them and the WakiliWangu platform. For instance, the Lawyer provides case details, and the system provides stamped documents.</p>
+
+        <h4>2.6.2 DFD Level 1</h4>
+        <p>At Level 1, the system is decomposed into its primary functional modules:</p>
+        <ul>
+            <li><strong>Authentication Process:</strong> Validates user credentials against the Firebase Auth service.</li>
+            <li><strong>Matter Management Process:</strong> Handles the creation and tracking of legal matters.</li>
+            <li><strong>Document Processing:</strong> Manages the lifecycle of files from upload to digital stamping.</li>
+            <li><strong>Financial Process:</strong> Handles invoice generation and payment tracking.</li>
+        </ul>
+
+        <h2>2.7 Entity Relationship Diagram (ERD)</h2>
+        <p>The ERD defines the logical structure of the database. Although Firestore is NoSQL, maintaining clear relationships between entities is vital for data integrity.</p>
+        <ul>
+            <li><strong>User to Matter:</strong> A one-to-many relationship where one lawyer can manage multiple matters, but a matter is assigned to one lead lawyer.</li>
+            <li><strong>Client to Matter:</strong> A one-to-many relationship where one client can have multiple legal cases.</li>
+            <li><strong>Matter to Document:</strong> A one-to-many relationship where each case contains multiple legal filings and authenticated documents.</li>
+            <li><strong>Matter to Invoice:</strong> A one-to-many relationship for tracking multiple billing cycles for a single case.</li>
+        </ul>
+
+        <div class="page-footer">12 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>2.8 System Architecture</h2>
+        <p>The system follows a modern three-tier web architecture, decoupling the presentation layer from the data persistence layer using Firebase's serverless infrastructure. This approach ensures high availability and scalability without the overhead of managing dedicated physical servers.</p>
+        <div style="text-align: center; margin: 20px 0;">
+            <img src="public/systemarchtecture/archtecture.png" alt="System Architecture Diagram" style="max-width: 100%; height: auto; border: 1px solid #ccc; padding: 10px;">
+        </div>
+        <p class="figure-caption">Figure 1: WakiliWangu System Architecture Diagram</p>
+
+        <h2>2.9 System Implementation</h2>
+        <p>The system was implemented using modern web technologies:</p>
+        <p><strong>Table 2: Implementation Technologies</strong></p>
+        <table>
+            <tr><th>Technology</th><th>Purpose</th></tr>
+            <tr><td>React.js</td><td>Frontend Development</td></tr>
+            <tr><td>JavaScript</td><td>Programming Language</td></tr>
+            <tr><td>Tailwind CSS</td><td>User Interface Styling</td></tr>
+            <tr><td>Firebase Auth</td><td>User Authentication</td></tr>
+            <tr><td>Cloud Firestore</td><td>NoSQL Database</td></tr>
+            <tr><td>Firebase Storage</td><td>Secure Document Storage</td></tr>
+            <tr><td>Vite</td><td>Project Build Tool</td></tr>
+        </table>
+
+        <div class="page-footer">11 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>2.8 Main System Modules</h2>
+        <h3>Authentication Module</h3>
+        <p>Handles Login, Registration, Password Reset, and Role Verification.</p>
+
+        <h3>Lawyer Dashboard</h3>
+        <p>Handles Client/Matter Management, Notes, Billing, Conflict Checks, and Reports.</p>
+
+        <h3>Client Portal</h3>
+        <p>Enables viewing cases, uploading documents, downloading official documents, and tracking progress.</p>
+
+        <h3>Document Vault & Stamping</h3>
+        <p>Handles secure storage, verification, approval workflow, and the <strong>Digital Official Stamping Module</strong> which generates unique serial numbers for authenticated documents.</p>
+
+        <div class="page-footer">12 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h3>Global Notification System</h3>
+        <p>Real-time event broadcasting using Firestore listeners to notify users of case updates and appointments.</p>
+
+        <h2>2.9 System Testing and Quality Assurance</h2>
+        <p>To ensure the reliability and security of WakiliWangu, a multi-faceted testing strategy was employed. This involved checking individual components as well as the system as a whole.</p>
+
+        <h4>2.9.1 Unit Testing</h4>
+        <p>Key logic components, such as the serial number generator and the currency formatter, were tested in isolation. This ensured that the fundamental building blocks of the system were bug-free before being integrated into larger modules.</p>
+
+        <h4>2.9.2 Integration Testing</h4>
+        <p>This involved testing the communication between the frontend and the Firebase backend. We verified that data saved by a lawyer appeared correctly for the client and that file uploads were correctly mapped to their respective folders in Firebase Storage.</p>
+
+        <h4>2.9.3 Security Testing</h4>
+        <p>Security testing focused on "Penetration Testing" for the database. We attempted to access unauthorized documents using modified API calls. The Firestore Security Rules successfully blocked all unauthorized attempts, confirming that our role-based access control was robust.</p>
+
+        <div class="page-footer">13 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>2.9.4 User Acceptance Testing (UAT)</h4>
+        <p>A beta version of the system was shared with a small group of law students and practitioners. Their feedback was used to refine the user interface, particularly the document approval workflow, which was initially found to be slightly confusing. The final version incorporates their suggestions for a more streamlined experience.</p>
+
+        <h2>2.10 Detailed Test Cases</h2>
+        <p><strong>Table 4: System Test Cases and Results</strong></p>
+        <table>
+            <tr><th>Test ID</th><th>Feature</th><th>Expected Result</th><th>Status</th></tr>
+            <tr><td>TC-01</td><td>User Registration</td><td>New user account created in Firebase</td><td>PASS</td></tr>
+            <tr><td>TC-02</td><td>Role Logic</td><td>Client cannot access Lawyer Dashboard</td><td>PASS</td></tr>
+            <tr><td>TC-03</td><td>Matter Creation</td><td>Matter ID generated and linked to client</td><td>PASS</td></tr>
+            <tr><td>TC-04</td><td>Doc Upload</td><td>File stored in Firebase Storage bucket</td><td>PASS</td></tr>
+            <tr><td>TC-05</td><td>Digital Stamp</td><td>Seal and SN overlaid on PDF file</td><td>PASS</td></tr>
+            <tr><td>TC-06</td><td>Invoice Generation</td><td>Total amount calculated correctly</td><td>PASS</td></tr>
+        </table>
+
+        <div class="page-footer">14 | P a g e</div>
+        <div class="page-break"></div>
+
+        <div class="chapter-header">
+            <h1>CHAPTER THREE: CONCLUSION AND RECOMMENDATIONS</h1>
+        </div>
+
+        <h2>3.1 Conclusion</h2>
+        <p>The development of WakiliWangu Legal Workspace demonstrates how modern web technologies can be applied to improve legal operations within law firms. The system successfully replaces many manual processes with automated digital workflows, resulting in improved efficiency, better document organization, and enhanced communication between lawyers and clients.</p>
+        <p>The project achieved all of its main objectives by developing a secure platform that enables:</p>
+        <ul>
+            <li>User authentication and role-based access control.</li>
+            <li>Digital management of legal matters.</li>
+            <li>Secure storage and management of legal documents.</li>
+            <li>Client and lawyer communication through dedicated portals.</li>
+            <li>Billing and invoice management.</li>
+            <li>Digital Official Stamping for approved legal documents.</li>
+        </ul>
+        <p>One of the most innovative aspects of the project is the Digital Official Stamping Module, which authenticates approved legal documents using a unique serial number before they are issued to clients. This feature enhances document credibility, professionalism, and security.</p>
+        <p>Overall, the project demonstrates that digital transformation can significantly improve legal service delivery by reducing paperwork, minimizing administrative workload, increasing operational efficiency, and strengthening information security.</p>
+
+        <div class="page-footer">14 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>3.2 Achievement of Project Objectives</h2>
+        <p><strong>Table 3: Achievement of Project Objectives</strong></p>
+        <table>
+            <tr><th>Objective</th><th>Achievement</th></tr>
+            <tr><td>Develop secure authentication</td><td>Achieved using Firebase Authentication</td></tr>
+            <tr><td>Develop digital case management</td><td>Successfully implemented</td></tr>
+            <tr><td>Develop secure document management</td><td>Successfully implemented using Firebase Storage</td></tr>
+            <tr><td>Improve lawyer-client communication</td><td>Achieved through Client Portal and Lawyer Dashboard</td></tr>
+            <tr><td>Develop billing and invoice management</td><td>Successfully implemented</td></tr>
+            <tr><td>Implement Digital Official Stamping</td><td>Successfully implemented</td></tr>
+            <tr><td>Improve legal workflow efficiency</td><td>Successfully achieved</td></tr>
+        </table>
+
+        <h2>3.3 Strengths of the Project</h2>
+        <p>The system has several strengths that make it suitable for modern legal practice.</p>
+        <ol>
+            <li><strong>Secure User Authentication:</strong> The system uses Firebase Authentication to ensure that only authorized users can access the platform.</li>
+            <li><strong>Role-Based Access Control:</strong> Different user roles (Administrator, Lawyer, and Client) ensure that users only access information relevant to their responsibilities.</li>
+            <li><strong>Digital Case Management:</strong> The system enables lawyers to create, organize, monitor, and update legal matters efficiently.</li>
+            <li><strong>Secure Document Management:</strong> Legal documents are securely uploaded, stored, reviewed, approved, and downloaded through the Document Vault.</li>
+            <li><strong>Digital Official Stamping:</strong> Approved documents receive an official digital stamp with a unique serial number, improving authenticity and reducing the possibility of document forgery.</li>
+            <li><strong>Improved Client Services:</strong> Clients can monitor case progress, upload documents, download approved files, and view invoices from any location with internet access.</li>
+            <li><strong>User-Friendly Interface:</strong> The system provides a modern and responsive interface that simplifies navigation and improves the user experience.</li>
+            <li><strong>Cloud-Based Storage:</strong> Using Firebase Cloud services enables secure storage, automatic synchronization, and easy scalability.</li>
+        </ol>
+
+        <div class="page-footer">15 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>3.4 Weaknesses of the Project</h2>
+        <p>Despite achieving its objectives, the current version of the system has some limitations.</p>
+        <ul>
+            <li><strong>Internet Dependency:</strong> The system requires a stable internet connection for users to access its services.</li>
+            <li><strong>Single Organization Support:</strong> The current implementation is designed for one law firm and does not yet support multiple organizations within a single platform.</li>
+            <li><strong>Limited Payment Integration:</strong> The system records invoices and payment status but does not yet integrate with mobile money services or banking systems.</li>
+            <li><strong>Limited Artificial Intelligence Features:</strong> The system does not currently provide AI-assisted legal document analysis or legal research support.</li>
+            <li><strong>No Court System Integration:</strong> The platform is not integrated with national judicial or court information systems.</li>
+        </ul>
+
+        <h2>3.5 Benefits of the Project</h2>
+        <h4>i. Benefits to Law Firms</h4>
+        <ul>
+            <li>Improved operational efficiency.</li>
+            <li>Reduced paperwork.</li>
+            <li>Better document organization.</li>
+            <li>Faster service delivery.</li>
+            <li>Improved financial record management.</li>
+        </ul>
+        <h4>ii. Benefits to Lawyers</h4>
+        <ul>
+            <li>Simplified case management.</li>
+            <li>Faster document approval.</li>
+            <li>Better organisation of legal documents.</li>
+            <li>Easier client communication.</li>
+            <li>Centralised legal workspace.</li>
+        </ul>
+        <h4>iii. Benefits to Clients</h4>
+        <ul>
+            <li>Easy access to legal services.</li>
+            <li>Online document submission.</li>
+            <li>Real-time case tracking.</li>
+            <li>Digital invoices.</li>
+            <li>Secure download of official legal documents.</li>
+        </ul>
+
+        <div class="page-footer">16 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>iv. Benefits to Academic Institutions</h4>
+        <p>The project demonstrates practical application of Software Engineering, Web Development, Database Management, Cloud Computing, Information Security, and Human-Computer Interaction.</p>
+
+        <h2>3.6 Recommendations</h2>
+        <p>Although the system meets its current objectives, several improvements can be made in future versions:</p>
+        <ol>
+            <li><strong>AI Legal Assistant:</strong> Develop an Artificial Intelligence module for summarising legal documents, suggesting legal clauses, and assisting in preparation.</li>
+            <li><strong>QR Code Verification:</strong> Each officially stamped document should include a QR Code that allows third parties to verify document authenticity online.</li>
+            <li><strong>Electronic Digital Signature:</strong> Implement legally recognised electronic signatures to complement the Digital Official Stamping feature.</li>
+            <li><strong>Mobile Money Integration:</strong> Integrate payment gateways such as M-Pesa, Airtel Money, and Tigo Pesa to automate payment confirmation.</li>
+            <li><strong>SMS and Email Notifications:</strong> Automatically notify clients of matter creation, document approvals, invoices, and court dates.</li>
+            <li><strong>Multi-Law Firm Support:</strong> Upgrade the system to support multiple law firms using a secure multi-tenant architecture.</li>
+            <li><strong>Legal Calendar and Scheduling:</strong> Introduce a calendar module for court hearings, client appointments, and deadline tracking.</li>
+            <li><strong>Advanced Reports and Analytics:</strong> Provide dashboards showing monthly revenue, lawyer productivity, and client growth statistics.</li>
+        </ol>
+
+        <div class="page-footer">17 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>3.7 Future Work</h2>
+        <p>Future versions of WakiliWangu Legal Workspace should focus on developing a complete Legal Technology ecosystem. Future enhancements include AI-powered document analysis, integration with national court systems, online video consultation, mobile applications (Android and iOS), blockchain-based document verification, and advanced audit logging.</p>
+
+        <h2>3.8 Final Conclusion</h2>
+        <p>WakiliWangu Legal Workspace has demonstrated that digital technologies can significantly improve legal practice by replacing manual processes with secure and efficient electronic workflows. The platform enhances productivity, security, and transparency in legal operations. With future enhancements, it has the potential to become a comprehensive Legal Technology solution for law firms and legal institutions in Tanzania and beyond.</p>
+
+        <h2 style="border-bottom: 2px solid #27ae60; padding-bottom: 10px;">REFERENCES (Harvard Style)</h2>
+        <ul style="list-style-type: none; padding-left: 0;">
+            <li style="margin-bottom: 15px;">Pressman, R.S. and Maxim, B.R., 2020. <i>Software Engineering: A Practitioner's Approach</i>. 9th ed. New York: McGraw-Hill.</li>
+            <li style="margin-bottom: 15px;">Sommerville, I., 2016. <i>Software Engineering</i>. 10th ed. Harlow: Pearson Education.</li>
+            <li style="margin-bottom: 15px;">Google Firebase, 2025. <i>Firebase Documentation</i>. [online] Available at: &lt;<a href="https://firebase.google.com/docs" target="_blank">https://firebase.google.com/docs</a>&gt; [Accessed 15 April 2026].</li>
+            <li style="margin-bottom: 15px;">React Team, 2025. <i>React Documentation</i>. [online] Available at: &lt;<a href="https://react.dev" target="_blank">https://react.dev</a>&gt; [Accessed 15 April 2026].</li>
+            <li style="margin-bottom: 15px;">W3Schools, 2025. <i>JavaScript Tutorial</i>. [online] Available at: &lt;<a href="https://www.w3schools.com/js/" target="_blank">https://www.w3schools.com/js/</a>&gt; [Accessed 15 April 2026].</li>
+            <li style="margin-bottom: 15px;">Mozilla Developer Network (MDN), 2025. <i>JavaScript Guide</i>. [online] Available at: &lt;<a href="https://developer.mozilla.org/" target="_blank">https://developer.mozilla.org/</a>&gt; [Accessed 15 April 2026].</li>
+            <li style="margin-bottom: 15px;">ISO/IEC 25010:2011. <i>Systems and Software Quality Requirements and Evaluation (SQuaRE)</i>.</li>
+        </ul>
+
+        <div class="page-footer">18 | P a g e</div>
+        <div class="page-break"></div>
+
+        <div class="page-break"></div>
+
+        <h1 class="chapter-header">APPENDICES</h1>
+
+        <h2>Appendix A: System Screenshots</h2>
+
+        <h4>Figure 2: Landing Page Interface</h4>
+        <p>The landing page provides an overview of legal services and access points for clients and lawyers.</p>
+        <div style="text-align: center;">
+            <img src="public/appendices/landingpage.png" alt="Landing Page" class="appendix-image">
+        </div>
+        <p class="figure-caption">Figure 2: WakiliWangu Landing Page</p>
+
+        <div class="page-footer">19 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>Figure 3: Secure Login Portal</h4>
+        <p>The login portal handles multi-role authentication with secure session management.</p>
+        <div style="text-align: center;">
+            <img src="public/appendices/loginportal.png" alt="Login Portal" class="appendix-image">
+        </div>
+        <p class="figure-caption">Figure 3: Multi-Role Login Portal</p>
+
+        <h4>Figure 4: Lawyer Dashboard</h4>
+        <p>The primary workspace for lawyers to manage matters, documents, and billing.</p>
+        <div style="text-align: center;">
+            <img src="public/appendices/lawyerdashboard.png" alt="Lawyer Dashboard" class="appendix-image">
+        </div>
+        <p class="figure-caption">Figure 4: Lawyer Dashboard Overview</p>
+
+        <div class="page-footer">20 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h4>Figure 5: Matter Workspace View</h4>
+        <p>The Matter Workspace provides a centralised view for case tracking, status updates, and associated legal documents.</p>
+        <div style="text-align: center;">
+            <img src="public/appendices/lawyerdashboard.png" alt="Matter Management View" class="appendix-image">
+        </div>
+        <p class="figure-caption">Figure 5: Matter Workspace View</p>
+
+        <h4>Figure 6: Professional Firm Branding</h4>
+        <p>The system integrates official branding assets to ensure all generated documents and stamps maintain professional standards.</p>
+        <div style="text-align: center;">
+            <img src="public/stamp/stamp.png" alt="Digital Stamping Module" class="appendix-image" style="width: 200px;">
+        </div>
+        <p class="figure-caption">Figure 6: Professional Firm Branding Asset</p>
+
+        <div class="page-footer">21 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix B: Database Schema (Firestore Collections)</h2>
+        <p>The system utilizes a NoSQL document-based structure in Cloud Firestore.</p>
+        <pre style="background: #f8f9fa; padding: 15px; border: 1px solid #ddd; overflow-x: auto;">
+- users (Collection)
+    - userId (Doc ID)
+        - fullName (String)
+        - role (String: 'admin'|'lawyer'|'client')
+        - status (String: 'active'|'pending')
+        - createdAt (Timestamp)
+
+- matters (Collection)
+    - matterId (Doc ID)
+        - title (String)
+        - clientName (String)
+        - assignedLawyer (UID Reference)
+        - status (String: 'OPEN'|'CLOSED'|'PENDING')
+        - matter_lock (Boolean)
+
+- documents (Collection)
+    - docId (Doc ID)
+        - fileName (String)
+        - storagePath (String)
+        - status (String: 'PENDING'|'VERIFIED'|'APPROVED')
+        - stampSerial (String/null)
+        - audit_trail (Array)
+        </pre>
+
+        <div class="page-footer">22 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix C: User Manual (Brief)</h2>
+        <h3>For Lawyers:</h3>
+        <ol>
+            <li><strong>Login:</strong> Access the platform using your law firm credentials.</li>
+            <li><strong>Matter Creation:</strong> Navigate to "Manage Matters" and click "New Matter".</li>
+            <li><strong>Document Approval:</strong> Open a client's document, review the content, and click "Approve & Stamp".</li>
+            <li><strong>Billing:</strong> Generate invoices directly from the matter view using the "Invoicing" tab.</li>
+        </ol>
+
+        <h3>For Clients:</h3>
+        <ol>
+            <li><strong>Register:</strong> Create an account and wait for admin verification.</li>
+            <li><strong>Upload Documents:</strong> Navigate to "My Documents" to securely submit legal files.</li>
+            <li><strong>Track Progress:</strong> View the "Dashboard" for real-time updates on your legal matters.</li>
+            <li><strong>Download Stamped Files:</strong> Once approved, download your document with the official digital stamp.</li>
+        </ol>
+
+        <h2>Appendix D: Source Code Samples</h2>
+        <p>The following snippet demonstrates the <strong>"Double-Lock"</strong> authentication logic used in `App.js` to ensure data integrity during profile resolution.</p>
+        <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto;">
+// Auth Resilience Logic (App.js)
+useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    if (authLoadingRef.current) return; // Block redundant cycles
+
+    if (user) {
+      const profile = await api.me(); // Exponential backoff inside api.me
+      if (profile) {
+        setUserData(profile);
+        setIsAuthenticated(true);
+      }
+    } else {
+      handleLogoutCleanup();
+    }
+  });
+  return () => unsubscribe();
+}, []);
+        </pre>
+        <div class="page-footer">23 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix E: Detailed User Manual</h2>
+        <h3>1. Introduction</h3>
+        <p>WakiliWangu is designed to be intuitive. This manual provides a step-by-step guide for new users to get started with the workspace.</p>
+
+        <h3>2. Getting Started for Lawyers</h3>
+        <h4>2.1 Creating a New Client</h4>
+        <p>Log in to the Lawyer Dashboard. Click on the "Clients" tab and select "Add New Client". Fill in the client's full name, email, and contact details. The system will automatically generate a placeholder profile for the client.</p>
+
+        <h4>2.2 Managing a Legal Matter</h4>
+        <p>Once a client is registered, go to the "Matters" section. Click "Open New Matter". Link the matter to a client, provide a descriptive title, and set the initial status to 'OPEN'. You can now start adding case notes and requesting documents from the client.</p>
+
+        <h4>2.3 The Digital Stamping Workflow</h4>
+        <ol>
+            <li>Navigate to the specific matter.</li>
+            <li>Select the document uploaded by the client.</li>
+            <li>Click "Review Document". If the document meets all legal requirements, click "Approve for Stamping".</li>
+            <li>The system will prompt you to confirm. Upon confirmation, a unique serial number (e.g., WW-2026-XXXX) will be generated and applied.</li>
+        </ol>
+
+        <div class="page-footer">24 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix F: Security Protocols and Data Protection</h2>
+        <p>This section outlines the measures taken to protect sensitive legal data within the WakiliWangu ecosystem.</p>
+
+        <h4>F.1 Encryption at Rest</h4>
+        <p>All documents uploaded to Firebase Storage are encrypted using AES-256 encryption. This ensures that even if the physical storage media were compromised, the files would remain unreadable without the proper decryption keys managed by Google Cloud.</p>
+
+        <h4>F.2 Encryption in Transit</h4>
+        <p>All communication between the user's browser and the Firebase servers is conducted over HTTPS using Transport Layer Security (TLS). This prevents "man-in-the-middle" attacks from intercepting sensitive login credentials or legal documents.</p>
+
+        <h4>F.3 Firestore Security Rules</h4>
+        <p>Access to the database is governed by granular security rules. For example, a client can only 'read' documents where the `clientId` matches their own `uid`. They are strictly prohibited from 'writing' to any matter status fields, which are reserved for lawyers and admins.</p>
+
+        <h2>Appendix G: Project Timeline (Gantt Chart Representation)</h2>
+        <p>The project was executed over a 16-week period, divided into four major sprints.</p>
+        <ul>
+            <li><strong>Weeks 1-4:</strong> Preliminary study, literature review, and requirement gathering.</li>
+            <li><strong>Weeks 5-8:</strong> System design, UI/UX prototyping, and database schema setup.</li>
+            <li><strong>Weeks 9-12:</strong> Core development (Auth, Matter Management, and Stamping Module).</li>
+            <li><strong>Weeks 13-16:</strong> Testing, bug fixing, documentation, and final submission.</li>
+        </ul>
+
+        <div class="page-footer">25 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix H: Extended Source Code Samples</h2>
+        <p>The following React component illustrates the <strong>Matter Workspace</strong> logic, showing how case data is fetched and displayed in real-time using Firestore hooks.</p>
+        <pre style="background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto;">
+// MatterDetails.jsx
+const MatterDetails = ({ matterId }) => {
+  const [matter, setMatter] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const docRef = doc(db, "matters", matterId);
+    const unsubscribe = onSnapshot(docRef, (doc) => {
+      if (doc.exists()) {
+        setMatter({ id: doc.id, ...doc.data() });
+      }
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [matterId]);
+
+  if (loading) return &lt;Loader /&gt;;
+
+  return (
+    &lt;div className="workspace-card"&gt;
+      &lt;h2&gt;{matter.title}&lt;/h2&gt;
+      &lt;span className={`badge ${matter.status.toLowerCase()}`}&gt;
+        {matter.status}
+      &lt;/span&gt;
+      &lt;p&gt;{matter.description}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};
+        </pre>
+
+        <div class="page-footer">26 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix I: Glossary of Terms</h2>
+        <dl>
+            <dt><strong>Cloud Firestore</strong></dt>
+            <dd>A flexible, scalable database for mobile, web, and server development from Firebase and Google Cloud.</dd>
+
+            <dt><strong>Digital Official Stamping (DOS)</strong></dt>
+            <dd>A module within WakiliWangu that applies a unique cryptographic serial number and firm seal to digital documents.</dd>
+
+            <dt><strong>Lawyer-Client Privilege</strong></dt>
+            <dd>A legal principle that keeps communication between a lawyer and their client confidential.</dd>
+
+            <dt><strong>NoSQL</strong></dt>
+            <dd>A non-relational database that provides a mechanism for storage and retrieval of data that is modelled in means other than the tabular relations used in relational databases.</dd>
+
+            <dt><strong>React Router</strong></dt>
+            <dd>A standard library for routing in React that enables the navigation among views of various components in a React Application.</dd>
+        </dl>
+
+        <div class="page-footer">27 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix J: System Deployment Guide</h2>
+        <p>This section provides technical instructions for deploying the WakiliWangu platform to a live environment using Firebase Hosting.</p>
+
+        <h4>J.1 Prerequisites</h4>
+        <ul>
+            <li>Node.js and npm installed.</li>
+            <li>Firebase CLI installed (`npm install -g firebase-tools`).</li>
+            <li>A Firebase project created in the Google Cloud Console.</li>
+        </ul>
+
+        <h4>J.2 Deployment Steps</h4>
+        <ol>
+            <li>Initialise the project: `firebase init`</li>
+            <li>Build the production assets: `npm run build`</li>
+            <li>Deploy to the cloud: `firebase deploy`</li>
+            <li>Access the live URL provided by the Firebase CLI output.</li>
+        </ol>
+
+        <div class="page-footer">28 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix K: Maintenance and Support</h2>
+        <p>To ensure long-term stability, the following maintenance tasks are recommended:</p>
+        <ul>
+            <li><strong>Weekly Backups:</strong> Use Firebase Export tools to back up the Firestore database to a secure external location.</li>
+            <li><strong>Security Audits:</strong> Review Firebase Security Rules monthly to ensure they are up to date with new feature releases.</li>
+            <li><strong>Dependency Updates:</strong> Run `npm update` periodically to patch security vulnerabilities in third-party libraries.</li>
+        </ul>
+
+        <div class="page-footer">29 | P a g e</div>
+        <div class="page-break"></div>
+
+        <h2>Appendix L: List of Illustrations</h2>
+        <p>Below is a summary of all charts and graphs generated during the requirement gathering and testing phases.</p>
+        <ul>
+            <li>Chart 1: Law Firm Digital Adoption Rates (2020-2025)</li>
+            <li>Chart 2: User Satisfaction Survey Results</li>
+            <li>Chart 3: System Performance Benchmark (Request/Response Latency)</li>
+        </ul>
+
+        <div class="page-footer">30 | P a g e</div>
+        <div class="page-break"></div>
+    </div>
+</body>
+</html>

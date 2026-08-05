@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ============================================================
+    // 1. HELPER FUNCTIONS (Recursion-Safe)
+    // ============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Direct role fetch to avoid circular dependency with isStaff()
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isStaff() {
+      return isAuthenticated() && (getUserRole() == 'ADMIN' || getUserRole() == 'LAWYER');
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() == 'ADMIN';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // ============================================================
+    // 2. USER REGISTRY & PROFILES
+    // ============================================================
+
+    match /users/{userId} {
+      // Use direct role check for staff instead of isStaff() to break recursion
+      allow get: if isAuthenticated() && (request.auth.uid == userId || getUserRole() in ['ADMIN', 'LAWYER']);
+      allow list: if isAuthenticated() && getUserRole() in ['ADMIN', 'LAWYER'];
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && (request.auth.uid == userId || getUserRole() == 'ADMIN');
+    }
+
+    match /clients/{userId} {
+      allow read: if isOwner(userId) || isStaff();
+      allow create: if isAuthenticated();
+      allow update: if isOwner(userId) || isAdmin();
+    }
+
+    match /lawyers/{userId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(userId) || isAdmin();
+    }
+
+    match /admins/{userId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ============================================================
+    // 3. CORE BUSINESS LOGIC (Cases & Documents)
+    // ============================================================
+
+    match /cases/{caseId} {
+      // NOTE: Queries MUST include .where("client_id", "==", uid) for Clients
+      allow read, update: if isAuthenticated() && (resource.data.client_id == request.auth.uid || isStaff());
+      allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+      allow delete: if isAdmin();
+    }
+
+    match /documents/{docId} {
+      allow read: if isAuthenticated() && (
+        resource.data.client_id == request.auth.uid ||
+        resource.data.recipient_id == request.auth.uid ||
+        isStaff()
+      );
+      allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+      allow update: if isAuthenticated() && (
+        resource.data.client_id == request.auth.uid ||
+        resource.data.recipient_id == request.auth.uid ||
+        isStaff()
+      );
+    }
+
+    match /orders/{orderId} {
+      allow read, update: if isAuthenticated() && (resource.data.client_id == request.auth.uid || isStaff());
+      allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+    }
+
+    match /payments/{paymentId} {
+      allow read, update: if isAuthenticated() && (resource.data.client_id == request.auth.uid || isStaff());
+      allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+    }
+
+    match /messages/{msgId} {
+      allow read: if isAuthenticated() && (
+        isStaff() ||
+        resource.data.sender_id == request.auth.uid ||
+        resource.data.recipient_id == request.auth.uid
+      );
+      allow create: if isAuthenticated();
+    }
+
+    // ============================================================
+    // 4. WORKSPACE & MESSAGING (Drafts, Research, Calendar)
+    // ============================================================
+
+    match /drafts/{draftId} {
+      allow read, write: if isAuthenticated() && (resource.data.author_id == request.auth.uid || isStaff());
+    }
+
+    match /notes/{noteId} {
+      allow read, write: if isAuthenticated() && (resource.data.author_id == request.auth.uid || isStaff());
+    }
+
+    match /calendar_events/{eventId} {
+      allow read, write: if isAuthenticated() && (request.auth.uid in resource.data.participants || isStaff());
+    }
+
+    match /research/{nodeId} {
+      allow read, write: if isStaff();
+    }
+
+    // ============================================================
+    // 5. SYSTEM, SUPPORT & AUDIT
+    // ============================================================
+
+    match /notifications/{notifId} {
+      allow read, update: if isAuthenticated() && (
+        resource.data.uid == request.auth.uid ||
+        resource.data.email == request.auth.token.email
+      );
+      allow create: if isAuthenticated();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    match /legal_aid_requests/{requestId} {
+       allow read: if (isAuthenticated() && resource.data.client_id == request.auth.uid) || isStaff();
+       allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+       allow update: if isStaff();
+    }
+
+    match /emergency_requests/{requestId} {
+       allow read: if (isAuthenticated() && resource.data.client_id == request.auth.uid) || isStaff();
+       allow create: if true;
+       allow update: if isStaff();
+    }
+
+    match /appointments/{appId} {
+      allow read: if isAuthenticated() && (
+        resource.data.client_id == request.auth.uid ||
+        resource.data.lawyer_id == request.auth.uid ||
+        isStaff()
+      );
+      allow create: if isAuthenticated() && (request.resource.data.client_id == request.auth.uid || isStaff());
+      allow update: if isAuthenticated() && (
+        resource.data.client_id == request.auth.uid ||
+        resource.data.lawyer_id == request.auth.uid ||
+        isStaff()
+      );
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isStaff();
+      allow create: if isAuthenticated();
+    }
+
+    match /password_resets/{requestId} {
+       allow read, update: if isStaff();
+       allow create: if true;
+    }
+  }
+}
